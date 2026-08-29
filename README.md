@@ -443,25 +443,4 @@ dotnet build
 dotnet test
 ```
 
-Share the GitHub repository URL with the interviewer.
 
-## 20. Interview demo order
-
-Use this short demonstration:
-
-1. Show the architecture in this README.
-2. Show Swagger.
-3. Run a successful ₹100 recharge.
-4. Show the SQL transaction and status history.
-5. Repeat the same transaction and show idempotency.
-6. Run the concurrent transaction script and show exactly one provider request.
-7. Run ₹300 and show `PENDING`.
-8. Wait for reconciliation and show `SUCCESS`.
-9. Import `10k_cards.csv`.
-10. Run two card redemption requests and show only one card is consumed.
-11. Show the SQL constraints/indexes.
-12. Explain why the provider call is outside the SQL transaction.
-
-## 21. Important production improvements
-
-If this were moving from an interview demo to a real production system, the next improvements would include a real authentication/authorization provider, secret management, distributed idempotency strategy where needed, durable message/outbox processing, provider retry policy with strict idempotency, metrics/tracing, rate limiting, audit retention, health/readiness checks and automated integration tests against a disposable SQL Server instance.
