@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.db
+*.log
+appsettings.Local.json
+appsettings.Production.json
+.env
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json

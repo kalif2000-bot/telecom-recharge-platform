@@ -1,0 +1,24 @@
+{
+  "info": { "name": "Telecom Recharge Platform", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5100" },
+    { "key": "providerUrl", "value": "http://localhost:5101" },
+    { "key": "apiKey", "value": "change-me-pos-api-key" },
+    { "key": "providerKey", "value": "change-me-provider-key" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Successful Airtel Recharge", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100001\",\"mobileNumber\":\"9876543210\",\"operator\":\"Airtel\",\"amount\":100}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Successful Jio Recharge", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100006\",\"mobileNumber\":\"9876543210\",\"operator\":\"Jio\",\"amount\":299}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Failed Recharge", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100002\",\"mobileNumber\":\"9876543210\",\"operator\":\"Airtel\",\"amount\":200}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Provider Timeout 300", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100003\",\"mobileNumber\":\"9876543210\",\"operator\":\"Airtel\",\"amount\":300}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Lost Response 400", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100004\",\"mobileNumber\":\"9876543210\",\"operator\":\"Airtel\",\"amount\":400}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Provider Server Error", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100005\",\"mobileNumber\":\"9876543210\",\"operator\":\"Airtel\",\"amount\":500}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Duplicate Request", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100001\",\"mobileNumber\":\"9876543210\",\"operator\":\"Airtel\",\"amount\":100}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Invalid Mobile", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100007\",\"mobileNumber\":\"12345\",\"operator\":\"Airtel\",\"amount\":100}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Invalid Authentication", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"wrong-key"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXN100008\",\"mobileNumber\":\"9876543210\",\"operator\":\"Airtel\",\"amount\":100}"}, "url": "{{baseUrl}}/api/recharge" } },
+    { "name": "Transaction Status", "request": { "method": "GET", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "url": "{{baseUrl}}/api/recharge/TXN100001" } },
+    { "name": "Import Cards", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"formdata","formdata":[{"key":"file","type":"file","src":"../docs/sample_cards.csv"}]}, "url": "{{baseUrl}}/api/cards/import" } },
+    { "name": "Redeem Card", "request": { "method": "POST", "header": [{"key":"X-API-Key","value":"{{apiKey}}"}], "body": {"mode":"raw","raw":"{\"transactionId\":\"TXNCARD001\",\"cardNumber\":\"987654321001\",\"mobileNumber\":\"9876543210\"}"}, "url": "{{baseUrl}}/api/cards/redeem" } }
+  ]
+}

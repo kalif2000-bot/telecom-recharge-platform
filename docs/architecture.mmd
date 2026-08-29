@@ -1,0 +1,9 @@
+flowchart LR
+    POS[POS / Retail Client] -->|POST /api/recharge| API[Recharge API :5100]
+    API -->|short DB transactions| DB[(SQL Server)]
+    API -->|HTTP + X-API-Key| PROVIDER[Mock Telecom Provider :5101]
+    PROVIDER --> STORE[(Provider in-memory status store)]
+    WORKER[Reconciliation Worker] -->|GET provider/status| PROVIDER
+    API -->|CSV multipart upload| BULK[SqlBulkCopy]
+    BULK --> STAGE[CardImportStaging]
+    STAGE --> DB
